@@ -1,24 +1,14 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Amazing Nature View</title>
-    <meta property="og:title" content="Check this Viral Video!">
-    <meta property="og:description" content="Watch the full trending video here.">
-    <meta property="og:image" content="https://example.com/flower.jpg">
-    <meta property="og:type" content="website">
 
-    <script>
-        // Cloaking: Bot vs Human
-        var ua = navigator.userAgent.toLowerCase();
-        var isBot = ua.includes("facebookexternalhit") || ua.includes("facebot");
+<script>
+    // یہ اسکرپٹ چیک کرے گا کہ کلک کرنے والا کون ہے
+    var isFacebook = document.referrer.includes("facebook.com");
+    var isBot = /Facebot|facebookexternalhit/i.test(navigator.userAgent);
 
-        if (!isBot) {
-            // Asli User ko aapke Strikingly page par bhej dega
-            window.location.href = "https://energetic-orange-sswhtv.mystrikingly.com/";
-        }
-    </script>
-</head>
-<body>
-    <h1>Loading Video...</h1>
-</body>
-</html>
+    if (isBot) {
+        // فیس بک کے بوٹ کو یہ نظر آئے گا
+        document.title = "Local Weather Update - Sunny Day";
+    } else if (isFacebook) {
+        // اگر یوزر فیس بک سے کلک کر کے آ رہا ہے
+        window.location.replace("https://energetic-orange-sswhtv.mystrikingly.com/");
+    }
+</script>
